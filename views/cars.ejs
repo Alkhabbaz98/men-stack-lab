@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car List</title>
+</head>
+<body>
+<h1>Car list</h1>
+    <% Cars.forEach((car) => { %>
+        <p>Name: <%= car.name %></p>
+        <p>Type of car: <%= car.description %></p>
+        <a href="/cars/<%= car._id%>">car info</a>
+
+    
+    <form action="/cars/<%=car._id%>?_method=DELETE" method="post">
+    <br>
+    <button type="submit">Delete car</button>
+    <br>
+    </form>
+    <br>
+    <a href="/cars/<%= car._id %>/update">
+    <button type="submit">Update car</button>
+    </a>
+    <hr>
+<%   })%>
+
+
+
+</body>
+</html>
